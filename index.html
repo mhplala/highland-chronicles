@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Highland Chronicles 🏴󠁧󠁢󠁳󠁣󠁴󠁿</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #1e3c72 100%);
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .header {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(0,0,0,0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(45deg, #ffd700, #ff6b35);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .journey-map {
+            position: relative;
+            margin: 2rem;
+            padding: 2rem;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .route-line {
+            position: relative;
+            height: 4px;
+            background: linear-gradient(90deg, #ff6b35, #ffd700, #28a745);
+            border-radius: 2px;
+            margin: 2rem 0;
+            overflow: hidden;
+        }
+
+        .train-icon {
+            position: absolute;
+            top: -10px;
+            left: 5%;
+            font-size: 24px;
+            animation: trainMove 20s infinite linear;
+        }
+
+        @keyframes trainMove {
+            0% { left: 5%; }
+            50% { left: 95%; }
+            100% { left: 5%; }
+        }
+
+        .stops {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 1rem 0;
+        }
+
+        .stop {
+            text-align: center;
+            flex: 1;
+            position: relative;
+        }
+
+        .stop-dot {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #ffd700;
+            margin: 0 auto 0.5rem;
+            border: 3px solid white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .stop-dot:hover {
+            transform: scale(1.2);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
+        }
+
+        .timeline {
+            margin: 2rem;
+            position: relative;
+        }
+
+        .timeline-item {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(15px);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-left: 4px solid #ffd700;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .timeline-item:hover {
+            transform: translateX(10px);
+            background: rgba(255,255,255,0.2);
+        }
+
+        .timeline-time {
+            font-size: 0.9rem;
+            color: #ffd700;
+            font-weight: bold;
+        }
+
+        .timeline-title {
+            font-size: 1.2rem;
+            margin: 0.5rem 0;
+        }
+
+        .timeline-desc {
+            opacity: 0.8;
+            line-height: 1.5;
+        }
+
+        .crew-section {
+            margin: 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .crew-member {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(15px);
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .crew-member:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.2);
+        }
+
+        .crew-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #ff6b35, #ffd700);
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .weather-widget {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(15px);
+            border-radius: 15px;
+            padding: 1rem;
+            border: 1px solid rgba(255,255,255,0.2);
+            z-index: 1000;
+        }
+
+        .photo-upload {
+            margin: 2rem;
+            text-align: center;
+        }
+
+        .upload-btn {
+            background: linear-gradient(45deg, #ff6b35, #ffd700);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .upload-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(255, 107, 53, 0.3);
+        }
+
+        .sleeping-game {
+            margin: 2rem;
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+        }
+
+        .berth {
+            width: 200px;
+            height: 80px;
+            background: #8B4513;
+            margin: 1rem auto;
+            border-radius: 10px;
+            position: relative;
+            animation: rockingBerth 3s ease-in-out infinite;
+        }
+
+        @keyframes rockingBerth {
+            0%, 100% { transform: rotate(-1deg); }
+            50% { transform: rotate(1deg); }
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+        }
+
+        .modal-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid rgba(255,255,255,0.3);
+            max-width: 500px;
+            width: 90%;
+        }
+
+        .close-btn {
+            float: right;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #ffd700;
+        }
+
+        .status-live {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: #ff4444;
+            border-radius: 50%;
+            margin-right: 5px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 { font-size: 2rem; }
+            .crew-section { grid-template-columns: 1fr; }
+            .weather-widget { position: relative; margin: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Highland Chronicles</h1>
+        <p>🚂 苏格兰高地冒险日记 • 3月20-23日</p>
+        <p><span class="status-live"></span> Live Journey Tracking</p>
+    </div>
+
+    <div class="weather-widget">
+        <div id="currentWeather">
+            🌤️ Glasgow<br>
+            <strong>4°C</strong><br>
+            Cloudy
+        </div>
+    </div>
+
+    <div class="journey-map">
+        <h2>🗺️ Journey Route</h2>
+        <div class="route-line">
+            <div class="train-icon">🚂</div>
+        </div>
+        <div class="stops">
+            <div class="stop" onclick="showStopInfo('euston')">
+                <div class="stop-dot"></div>
+                <div>London Euston</div>
+                <div style="font-size: 0.8rem; opacity: 0.8;">23:45</div>
+            </div>
+            <div class="stop" onclick="showStopInfo('glasgow')">
+                <div class="stop-dot"></div>
+                <div>Glasgow Central</div>
+                <div style="font-size: 0.8rem; opacity: 0.8;">07:30</div>
+            </div>
+            <div class="stop" onclick="showStopInfo('luss')">
+                <div class="stop-dot"></div>
+                <div>Loch Lomond</div>
+                <div style="font-size: 0.8rem; opacity: 0.8;">10:00</div>
+            </div>
+            <div class="stop" onclick="showStopInfo('glencoe')">
+                <div class="stop-dot"></div>
+                <div>Glencoe</div>
+                <div style="font-size: 0.8rem; opacity: 0.8;">12:00</div>
+            </div>
+            <div class="stop" onclick="showStopInfo('eriska')">
+                <div class="stop-dot"></div>
+                <div>Isle of Eriska</div>
+                <div style="font-size: 0.8rem; opacity: 0.8;">15:00</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="timeline">
+        <h2>📖 Adventure Timeline</h2>
+        
+        <div class="timeline-item" onclick="addMemory('night-train')">
+            <div class="timeline-time">Tonight 23:45</div>
+            <div class="timeline-title">🌙 Night Train Adventure Begins</div>
+            <div class="timeline-desc">Caledonian Sleeper departs from London Euston. Coach M, Rooms 8-10 await!</div>
+        </div>
+
+        <div class="timeline-item" onclick="addMemory('morning-arrival')">
+            <div class="timeline-time">Tomorrow 07:30</div>
+            <div class="timeline-title">🌅 Scottish Sunrise Arrival</div>
+            <div class="timeline-desc">Wake up in Glasgow Central. Meet the Highland driver and begin the quest!</div>
+        </div>
+
+        <div class="timeline-item" onclick="addMemory('loch-lomond')">
+            <div class="timeline-time">Morning 10:00</div>
+            <div class="timeline-title">🏞️ Loch Lomond Serenity</div>
+            <div class="timeline-desc">Luss village by the lake. Hot coffee and Highland stories begin.</div>
+        </div>
+
+        <div class="timeline-item" onclick="addMemory('glencoe')">
+            <div class="timeline-time">Midday 12:00</div>
+            <div class="timeline-title">⛰️ Three Sisters of Glencoe</div>
+            <div class="timeline-desc">The legendary peaks that have witnessed centuries of Highland drama.</div>
+        </div>
+
+        <div class="timeline-item" onclick="addMemory('eriska-arrival')">
+            <div class="timeline-time">Afternoon 15:00</div>
+            <div class="timeline-title">🏰 Private Island Castle</div>
+            <div class="timeline-desc">Cross the bridge to Isle of Eriska. Luxury, wildlife, and Highland magic await.</div>
+        </div>
+    </div>
+
+    <div class="crew-section">
+        <h2 style="grid-column: 1 / -1; margin-bottom: 1rem;">👥 Highland Crew</h2>
+        
+        <div class="crew-member">
+            <div class="crew-avatar">王</div>
+            <div><strong>王泽</strong></div>
+            <div style="font-size: 0.9rem; opacity: 0.8;">Time Management Expert 🚿</div>
+        </div>
+
+        <div class="crew-member">
+            <div class="crew-avatar">蔡</div>
+            <div><strong>蔡骏</strong></div>
+            <div style="font-size: 0.9rem; opacity: 0.8;">Adventure Coordinator</div>
+        </div>
+
+        <div class="crew-member">
+            <div class="crew-avatar">S</div>
+            <div><strong>王金鑫 (Steve)</strong></div>
+            <div style="font-size: 0.9rem; opacity: 0.8;">Tech Wizard & AI Handler</div>
+        </div>
+
+        <div class="crew-member">
+            <div class="crew-avatar">J</div>
+            <div><strong>James Wang</strong></div>
+            <div style="font-size: 0.9rem; opacity: 0.8;">Poker Master 🃏</div>
+        </div>
+
+        <div class="crew-member">
+            <div class="crew-avatar">李</div>
+            <div><strong>蔡李超</strong></div>
+            <div style="font-size: 0.9rem; opacity: 0.8;">Card Game Supplier</div>
+        </div>
+
+        <div class="crew-member">
+            <div class="crew-avatar">靳</div>
+            <div><strong>靳雪荣</strong></div>
+            <div style="font-size: 0.9rem; opacity: 0.8;">Navigation Expert</div>
+        </div>
+    </div>
+
+    <div class="sleeping-game">
+        <h2>🛏️ Berth Simulator</h2>
+        <p>Experience the gentle rocking motion of the Caledonian Sleeper</p>
+        <div class="berth"></div>
+        <button class="upload-btn" onclick="startSleepChallenge()">Try to Sleep Challenge</button>
+    </div>
+
+    <div class="photo-upload">
+        <h2>📸 Capture the Moments</h2>
+        <button class="upload-btn" onclick="uploadPhoto()">Upload Highland Photo</button>
+        <div id="photoGallery" style="margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center;"></div>
+    </div>
+
+    <!-- Modal for stop information -->
+    <div id="stopModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <script>
+        const stopInfo = {
+            euston: {
+                title: "🚉 London Euston",
+                description: "The journey begins! Platform 1, Caledonian Sleeper to Glasgow. Stock up on snacks and playing cards at WHSmith or M&S.",
+                facts: "• Opened in 1837\n• Named after Euston Hall\n• Your gateway to Scottish adventures!"
+            },
+            glasgow: {
+                title: "🏴󠁧󠁢󠁳󠁣󠁴󠁿 Glasgow Central",
+                description: "Welcome to Scotland! Meet your Highland driver here. The real adventure starts now.",
+                facts: "• One of Scotland's busiest stations\n• Built in 1879\n• Gateway to the Highlands"
+            },
+            luss: {
+                title: "🏞️ Loch Lomond - Luss Village",
+                description: "Picture-perfect village by Scotland's largest loch. Time for hot coffee and Highland views.",
+                facts: "• Featured in 'Harry Potter' films\n• Traditional stone cottages\n• Famous for tartan souvenirs"
+            },
+            glencoe: {
+                title: "⛰️ Glencoe Valley",
+                description: "The legendary Three Sisters peaks. Scene of the 1692 Massacre of Glencoe.",
+                facts: "• Most famous glen in Scotland\n• Dramatic volcanic landscape\n• Popular filming location for Skyfall, Braveheart"
+            },
+            eriska: {
+                title: "🏰 Isle of Eriska",
+                description: "Your private island castle! Michelin dining, spa treatments, and Highland wildlife await.",
+                facts: "• Private 300-acre island\n• Luxury hotel & spa\n• Home to red deer and seals"
+            }
+        };
+
+        function showStopInfo(stop) {
+            const info = stopInfo[stop];
+            const modal = document.getElementById('stopModal');
+            const content = document.getElementById('modalContent');
+            
+            content.innerHTML = `
+                <h2>${info.title}</h2>
+                <p style="margin: 1rem 0; line-height: 1.6;">${info.description}</p>
+                <div style="background: rgba(255,255,255,0.1); padding: 1rem; border-radius: 10px; margin-top: 1rem;">
+                    <h3>Fun Facts:</h3>
+                    <pre style="white-space: pre-line; font-family: inherit;">${info.facts}</pre>
+                </div>
+            `;
+            
+            modal.style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('stopModal').style.display = 'none';
+        }
+
+        function addMemory(moment) {
+            const memory = prompt(`Add your memory for ${moment}:`);
+            if (memory) {
+                alert(`Memory saved: "${memory}"`);
+                // In real app: save to localStorage or send to server
+            }
+        }
+
+        function uploadPhoto() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = 'image/*';
+            input.onchange = function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        const gallery = document.getElementById('photoGallery');
+                        const photoDiv = document.createElement('div');
+                        photoDiv.innerHTML = `
+                            <img src="${e.target.result}" style="width: 150px; height: 150px; object-fit: cover; border-radius: 10px; border: 2px solid rgba(255,255,255,0.3);" />
+                        `;
+                        gallery.appendChild(photoDiv);
+                    };
+                    reader.readAsDataURL(file);
+                }
+            };
+            input.click();
+        }
+
+        function startSleepChallenge() {
+            alert("💤 Close your eyes and listen to the train rhythm... zzz\n🚂 Clickety-clack, clickety-clack...\n(In a real game, you'd try to stay still while the berth rocks!)");
+        }
+
+        // Simulate live updates
+        let journeyProgress = 0;
+        setInterval(() => {
+            journeyProgress = (journeyProgress + 0.5) % 100;
+            // Update train position, weather, etc.
+        }, 5000);
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('stopModal');
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        }
+
+        // Update current time
+        function updateTime() {
+            const now = new Date();
+            document.querySelector('.header p').innerHTML = `🚂 苏格兰高地冒险日记 • ${now.toLocaleDateString('zh-CN')} ${now.toLocaleTimeString('zh-CN')}`;
+        }
+        setInterval(updateTime, 1000);
+    </script>
+</body>
+</html>
